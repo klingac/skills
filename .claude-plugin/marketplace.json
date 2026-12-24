@@ -1,0 +1,13 @@
+{
+  "name": "klingac-skills",
+  "owner": {
+    "name": "klingac"
+  },
+  "plugins": [
+    {
+      "name": "personal-skills",
+      "description": "A collection of personal agent skills.",
+      "source": "./"
+    }
+  ]
+}
