@@ -7,6 +7,7 @@
 | [`/explain`](./skills/explain/README.md) | Explains a topic, passage, or the previous assistant reply in plain language. |
 | [`/gmail-inbox-labeling`](./skills/gmail-inbox-labeling/README.md) | Labels Gmail inbox threads by sender rules from your personal config, after your approval. |
 | [`/gmail-inbox-archiving`](./skills/gmail-inbox-archiving/README.md) | Archives or trashes labeled Gmail inbox threads by sender rules from your personal config, after your approval. |
+| [`/order-emails-to-todoist`](./skills/order-emails-to-todoist/README.md) | Finds new online orders in recent Gmail and creates one Todoist task per order with the expected delivery date, after your approval. |
 
 ## Install a skill
 
