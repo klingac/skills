@@ -5,6 +5,7 @@
 | Skill | Description |
 | --- | --- |
 | [`/explain`](./skills/explain/README.md) | Explains a topic, passage, or the previous assistant reply in plain language. |
+| [`/gmail-inbox-labeling`](./skills/gmail-inbox-labeling/README.md) | Labels Gmail inbox threads by sender rules from your personal config, after your approval. |
 
 ## Install a skill
 
