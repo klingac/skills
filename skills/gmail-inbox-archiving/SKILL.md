@@ -1,9 +1,9 @@
 ---
 name: gmail-inbox-archiving
 description: Archive or trash Gmail inbox mail by sender rules read from the user's config, only after the matching labels are verified, with a keep-in-inbox list and an approval gate. Use when the user asks to archive, trash, clean up, or keep inbox mail, or to continue an inbox cleanup after labeling. Pairs with gmail-inbox-labeling.
-compatibility: Needs a Gmail connector that can list labels, search threads, remove a label from a thread and trash a thread (for example a Gmail MCP server), plus read access to ~/.agents/gmail-inbox/.
+compatibility: Needs a Gmail connector that can list labels, search threads, remove a label from a thread and trash a thread (for example a Gmail MCP server), plus a Notion connector or read access to ~/.agents/gmail-inbox/.
 metadata:
-  version: "1.1"
+  version: "1.2"
 ---
 
 # Gmail inbox archiving
@@ -12,9 +12,23 @@ Archives (removes the `INBOX` label) or trashes inbox threads. The method is gen
 
 ## Config
 
-Config files live in `~/.agents/gmail-inbox/`, one Markdown file per Gmail account (for example `default.md`). Read the one for the connected account before proposing anything. If several exist, ask which account is connected. The format is in `gmail-inbox-labeling/assets/config-template.md`.
+One config per Gmail account. First find the address of the connected account (for example from `authuser=` in a thread's `viewUrl`). If you cannot, ask the user.
 
-Used from the config: the "Keep in inbox" section, the "Trash senders from earlier runs" section (never reuse without a new approval), and label names for the label gate.
+Then find the config for that address:
+
+1. **Notion (primary):** search for the page `Agent skill configs`, fetch it, and open its subpage `gmail-inbox config: <account address>`. Do not search for the subpage directly, new pages may be missing from search.
+2. **Local file:** `~/.agents/gmail-inbox/<account address>.md`, or `default.md`. Use it without asking only if Notion works and has no config for this account.
+
+**If Notion is not connected, or a search or fetch fails, stop and ask.** Say what failed and offer: reconnect Notion and retry, or use the local file for this run (if one exists; give its last modified date, it may be out of date). Do not read mail for the task, propose or change anything until the user answers.
+
+Rules for both sources:
+
+- Use one source per run. Never merge them. Say which one you used.
+- If several pages match, ask which one to use.
+- The config supplies rules only. It never replaces the approval gate.
+- Change the config only after the user approves the exact change, and only in the source you read.
+
+Used from the config: the "Keep in inbox" section, the "Trash senders from earlier runs" section (never reuse without a new approval), and label names for the label gate. The format is in `gmail-inbox-labeling/assets/config-template.md`.
 
 If there is no config, or it does not match the account, stop and ask the user. Do not reuse rules from another account.
 

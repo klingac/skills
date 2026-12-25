@@ -5,7 +5,7 @@ Use `/gmail-inbox-labeling` to label Gmail inbox threads by sender rules. The sk
 ## Requirements
 
 - A Gmail connector that can list labels, search threads, read a thread, and add a label to a thread, such as a Gmail MCP server.
-- A personal config file in `~/.agents/gmail-inbox/<account>.md`. Start from [`assets/config-template.md`](./assets/config-template.md). Keep the filled-in config outside this repository, because it contains your sender addresses and label rules.
+- A personal config: in Notion as the subpage `gmail-inbox config: <account address>` of the page `Agent skill configs`, or as a local file `~/.agents/gmail-inbox/<account address>.md`. If Notion is unavailable, the skill stops and asks. Start from [`assets/config-template.md`](./assets/config-template.md). Keep the filled-in config outside this repository, because it contains your sender addresses and label rules.
 
 ## Usage
 

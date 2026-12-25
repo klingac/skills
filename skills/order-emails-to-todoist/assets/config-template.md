@@ -1,6 +1,6 @@
 # Order tracking config: <account name>
 
-Optional. The skill works without it. Copy this file to `~/.agents/order-tracking/<account>.md` to save preferences so they are not re-asked. It is read by `order-emails-to-todoist`. Store names, not IDs.
+Optional. The skill works without it. Copy this content to a Notion subpage `order-tracking config: <account address>` under the page `Agent skill configs`, or to the local file `~/.agents/order-tracking/<account address>.md`, to save preferences so they are not re-asked. It is read by `order-emails-to-todoist`. Store names, not IDs.
 
 Do not list shops here to enable them. The skill finds orders from any shop by itself. Shops appear below only as exceptions.
 

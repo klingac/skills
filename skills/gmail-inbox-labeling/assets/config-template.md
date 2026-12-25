@@ -1,6 +1,6 @@
 # Gmail inbox config: <account name>
 
-Copy this file to `~/.agents/gmail-inbox/<account>.md` and fill it in. It is read by `gmail-inbox-labeling` and `gmail-inbox-archiving`. Store label names, not label IDs. IDs are resolved with `list_labels` for each account.
+Copy this content to a Notion subpage `gmail-inbox config: <account address>` under the page `Agent skill configs`, or to the local file `~/.agents/gmail-inbox/<account address>.md`, and fill it in. It is read by `gmail-inbox-labeling` and `gmail-inbox-archiving`. Store label names, not label IDs. IDs are resolved with `list_labels` for each account.
 
 ## Account
 

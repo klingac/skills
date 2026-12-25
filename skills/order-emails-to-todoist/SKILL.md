@@ -1,9 +1,9 @@
 ---
 name: order-emails-to-todoist
 description: Scan recent Gmail for new online orders from any e-shop (detected from mail content, no shop list needed), extract order number, items and delivery ETA, and create one Todoist "waiting for" task per order with the ETA as due date, matching the conventions of the user's existing tasks. Use when the user asks to check emails for new orders, track incoming parcels or deliveries, or create Todoist tasks for orders.
-compatibility: Needs a Gmail connector that can search and read threads (for example a Gmail MCP server) and a Todoist connector that can find and add tasks, sections and labels (for example a Todoist MCP server). Optional read access to ~/.agents/order-tracking/.
+compatibility: Needs a Gmail connector that can search and read threads (for example a Gmail MCP server) and a Todoist connector that can find and add tasks, sections and labels (for example a Todoist MCP server). Optional: a Notion connector or read access to ~/.agents/order-tracking/.
 metadata:
-  version: "2.0"
+  version: "2.1"
 ---
 
 # Order emails to Todoist
@@ -14,11 +14,25 @@ The skill is **not tied to any shop**. Orders are recognized by what the mail sa
 
 ## Config (optional)
 
-Config files live in `~/.agents/order-tracking/`, one Markdown file per Gmail account (for example `default.md`). If one exists for the connected account, read it first. If several exist, ask which account is connected. Format: [assets/config-template.md](assets/config-template.md).
+One config per Gmail account. First find the address of the connected account (for example from `authuser=` in a thread's `viewUrl`). If you cannot, ask the user.
 
-It can hold: default lookback, Todoist project, section and labels, senders to ignore, per-shop overrides (for example a custom ETA fallback or extra label), and decisions already made.
+Then find the config for that address:
 
-No config is fine. Detect everything, ask only about what cannot be learned (usually nothing), and at the end offer to save the choices as a config. Never reuse another account's config.
+1. **Notion (primary):** search for the page `Agent skill configs`, fetch it, and open its subpage `order-tracking config: <account address>`. Do not search for the subpage directly, new pages may be missing from search.
+2. **Local file:** `~/.agents/order-tracking/<account address>.md`, or `default.md`. Use it without asking only if Notion works and has no config for this account.
+
+**If Notion is not connected, or a search or fetch fails, stop and ask.** Say what failed and offer: reconnect Notion and retry, or use the local file for this run (if one exists; give its last modified date, it may be out of date). For this skill, also offer to continue without a config. Do not read mail for the task, propose or change anything until the user answers.
+
+Rules for both sources:
+
+- Use one source per run. Never merge them. Say which one you used.
+- If several pages match, ask which one to use.
+- The config supplies rules only. It never replaces the approval gate.
+- Change the config only after the user approves the exact change, and only in the source you read.
+
+It can hold: default lookback, Todoist project, section and labels, senders to ignore, per-shop overrides (for example a custom ETA fallback or extra label), and decisions already made. Format: [assets/config-template.md](assets/config-template.md).
+
+No config is fine. Detect everything, ask only about what cannot be learned (usually nothing), and at the end offer to save the choices as a config: in Notion if it is connected, otherwise as a local file. Never reuse another account's config.
 
 ## Tools
 

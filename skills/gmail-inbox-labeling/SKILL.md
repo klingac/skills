@@ -1,9 +1,9 @@
 ---
 name: gmail-inbox-labeling
 description: Label Gmail inbox threads by sender rules read from the user's config, with an approval gate, additive-only changes, and workarounds for Gmail tool limits. Use when the user asks to label, categorize, sort, or clean up Gmail inbox mail, or to continue an inbox labeling cleanup.
-compatibility: Needs a Gmail connector that can list labels, search threads, read a thread and add a label to a thread (for example a Gmail MCP server), plus read access to ~/.agents/gmail-inbox/.
+compatibility: Needs a Gmail connector that can list labels, search threads, read a thread and add a label to a thread (for example a Gmail MCP server), plus a Notion connector or read access to ~/.agents/gmail-inbox/.
 metadata:
-  version: "1.1"
+  version: "1.2"
 ---
 
 # Gmail inbox labeling
@@ -12,9 +12,23 @@ Labels inbox threads by sender, and optionally by order. The method is generic. 
 
 ## Config
 
-Config files live in `~/.agents/gmail-inbox/`, one Markdown file per Gmail account (for example `default.md`). Read the one for the connected account before proposing anything. If several exist, ask which account is connected. The format is in [assets/config-template.md](assets/config-template.md).
+One config per Gmail account. First find the address of the connected account (for example from `authuser=` in a thread's `viewUrl`). If you cannot, ask the user.
 
-It defines sender-to-label rules, label names, labels that must not be created, the review label, and decisions the user already made.
+Then find the config for that address:
+
+1. **Notion (primary):** search for the page `Agent skill configs`, fetch it, and open its subpage `gmail-inbox config: <account address>`. Do not search for the subpage directly, new pages may be missing from search.
+2. **Local file:** `~/.agents/gmail-inbox/<account address>.md`, or `default.md`. Use it without asking only if Notion works and has no config for this account.
+
+**If Notion is not connected, or a search or fetch fails, stop and ask.** Say what failed and offer: reconnect Notion and retry, or use the local file for this run (if one exists; give its last modified date, it may be out of date). Do not read mail for the task, propose or change anything until the user answers.
+
+Rules for both sources:
+
+- Use one source per run. Never merge them. Say which one you used.
+- If several pages match, ask which one to use.
+- The config supplies rules only. It never replaces the approval gate.
+- Change the config only after the user approves the exact change, and only in the source you read.
+
+It defines sender-to-label rules, label names, labels that must not be created, the review label, and decisions the user already made. The format is in [assets/config-template.md](assets/config-template.md).
 
 If there is no config, or it does not match the account (for example, its sender addresses never appear in `in:inbox`), stop and ask the user for the rules, or offer to draft a config from the template. Do not reuse rules from another account.
 

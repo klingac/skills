@@ -8,7 +8,7 @@ The skill only reads mail and never changes it. It shows the proposed tasks firs
 
 - A Gmail connector that can search and read threads, such as a Gmail MCP server.
 - A Todoist connector that can find and add tasks, sections, and labels, such as a Todoist MCP server.
-- Optional: a personal config in `~/.agents/order-tracking/<account>.md` with your Todoist target, ignored senders, and per-shop overrides. Start from [`assets/config-template.md`](./assets/config-template.md). The skill works without it and offers to save your choices at the end. Keep the filled-in config outside this repository, because it contains your account and preferences.
+- Optional: a personal config with your Todoist target, ignored senders, and per-shop overrides: in Notion as the subpage `order-tracking config: <account address>` of the page `Agent skill configs`, or as a local file `~/.agents/order-tracking/<account address>.md`. If Notion is unavailable, the skill stops and asks. Start from [`assets/config-template.md`](./assets/config-template.md). The skill works without it and offers to save your choices at the end. Keep the filled-in config outside this repository, because it contains your account and preferences.
 
 ## Usage
 

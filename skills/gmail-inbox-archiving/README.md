@@ -7,7 +7,7 @@ Archiving only removes the `INBOX` label. Trash is used only for the exact sende
 ## Requirements
 
 - A Gmail connector that can list labels, search threads, remove a label from a thread, and trash a thread, such as a Gmail MCP server.
-- The same personal config as [`/gmail-inbox-labeling`](../gmail-inbox-labeling/README.md), stored in `~/.agents/gmail-inbox/<account>.md`. Start from the [config template](../gmail-inbox-labeling/assets/config-template.md). Keep the filled-in config outside this repository, because it contains your sender addresses and rules.
+- The same personal config as [`/gmail-inbox-labeling`](../gmail-inbox-labeling/README.md), stored in Notion or in `~/.agents/gmail-inbox/<account address>.md`. If Notion is unavailable, the skill stops and asks. Start from the [config template](../gmail-inbox-labeling/assets/config-template.md). Keep the filled-in config outside this repository, because it contains your sender addresses and rules.
 - Run `/gmail-inbox-labeling` first, so the label check passes.
 
 ## Usage
