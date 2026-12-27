@@ -1,7 +1,7 @@
 ---
 name: order-emails-to-todoist
 description: Scan recent Gmail for new online orders from any e-shop (detected from mail content, no shop list needed), extract order number, items and delivery ETA, and create one Todoist "waiting for" task per order with the ETA as due date, matching the conventions of the user's existing tasks. Use when the user asks to check emails for new orders, track incoming parcels or deliveries, or create Todoist tasks for orders.
-compatibility: Needs a Gmail connector that can search and read threads (for example a Gmail MCP server) and a Todoist connector that can find and add tasks, sections and labels (for example a Todoist MCP server). Optional: a Notion connector or read access to ~/.agents/order-tracking/.
+compatibility: "Needs a Gmail connector that can search and read threads (for example a Gmail MCP server) and a Todoist connector that can find and add tasks, sections and labels (for example a Todoist MCP server). Optional: a Notion connector or read access to ~/.agents/order-tracking/."
 metadata:
   version: "2.1"
 ---
