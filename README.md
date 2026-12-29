@@ -8,6 +8,7 @@
 | [`/gmail-inbox-labeling`](./skills/gmail-inbox-labeling/README.md) | Labels Gmail inbox threads by sender rules from your personal config, after your approval. |
 | [`/gmail-inbox-archiving`](./skills/gmail-inbox-archiving/README.md) | Archives or trashes labeled Gmail inbox threads by sender rules from your personal config, after your approval. |
 | [`/order-emails-to-todoist`](./skills/order-emails-to-todoist/README.md) | Finds new online orders in recent Gmail and creates one Todoist task per order with the expected delivery date, after your approval. |
+| [`/gtd-weekly-review`](./skills/gtd-weekly-review/README.md) | Guides a GTD weekly review in Todoist, from inboxes to a plan for the week, and applies changes after your approval. |
 
 ## Install a skill
 
